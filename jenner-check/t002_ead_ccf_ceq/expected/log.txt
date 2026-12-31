@@ -1,0 +1,160 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in for work.mortgage_mod: 10 loans x 9 quarters */
+4          data work.mortgage_mod;
+5          	do id=1 to 10;
+6          		do time=1 to 9;
+7          			balance_orig_time=200000+id*10000;
+8          			balance_time=balance_orig_time*(1-0.03*time)+mod(id*time*977,9000)-4500;
+9          			LTV_time=50+mod(id*13+time*7,60);
+10         			default_time=(mod(id*7+time*3,5)=0);
+11         			output;
+12         		end;
+13         	end;
+14         run;
+
+NOTE: The data set WORK.MORTGAGE_MOD has 90 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15         /* Section 4 of the CECL project: EAD data prep, CCF/CEQ and the two regressions.
+16            work.mortgage_mod comes from the stand-in data in autoexec.sas. */
+17         /* Data Prep */
+18         proc sort data=work.mortgage_mod;
+19         	by id time;
+20         run;
+NOTE: There were 90 observations read from the data set WORK.MORTGAGE_MOD.
+NOTE: The data set WORK.MORTGAGE_MOD has 90 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         %let precision=1e-6;
+23         data ead (drop=diff_limit_drawn);
+24         	set work.mortgage_mod;
+25         	by id time;
+26         	array x(*) lag1-lag4;
+27         	/* Define lag variables - time period is quarterly*/
+28         	lag1=LAG1(balance_time);
+29         	lag2=LAG2(balance_time);
+30         	lag3=LAG3(balance_time);
+31         	lag4=LAG4(balance_time);
+32         	limit=balance_orig_time;
+33         	drawn=lag4;
+34         	exposure=balance_time;
+35         	if drawn EQ .
+36         		or limit EQ .
+37         		or exposure EQ .
+38         		or exposure EQ 0 then delete;
+39
+40         	/*Cap Exposure bound */
+41         	if exposure > limit then
+42         		exposure=limit;
+43         	if drawn > limit then
+44         		drawn=limit;
+45
+46         	/*Credit Conversion Factor - CCF */
+47         	diff_limit_drawn=limit-drawn;
+48         	if (abs(diff_limit_drawn)>&precision) then
+49         		CCF=(exposure-drawn)/diff_limit_drawn;
+50         	else
+51         		CCF=0;
+52
+53         	/*CEQ - credit equivalent */
+54         	if (limit > &precision) then
+55         		CEQ=(exposure-drawn)/limit;
+56         	else
+57         		CEQ=0;
+58         run;
+
+NOTE: There were 90 observations read from the data set WORK.MORTGAGE_MOD.
+NOTE: The data set WORK.EAD has 86 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         data ead2;
+61         	set ead;
+62         	where drawn NE .
+63         		and limit NE .
+64         		and exposure NE .
+65         		and exposure NE 0;
+66         run;
+
+NOTE: There were 86 observations read from the data set WORK.EAD.
+      WHERE (drawn not = .) and (limit not = .) and (exposure not = .) and (exposure not = 0);
+NOTE: The data set WORK.EAD2 has 86 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67
+68
+69         proc means data=ead2 p1 p99;
+70         	var CCF CEQ;
+71         run;
+NOTE: There were 86 observations read from the data set WORK.EAD2.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73         data ead_default;
+74         	set ead2;
+75         	where default_time=1;
+76         	if CCF <= -18.05 then CCF=-18.05;
+77         	else if CCF >= 0.99 then CCF=0.99;
+78         	if CEQ <= -0.13 then CEQ=-0.13;
+79         	else if CEQ >=0.103 then CEQ=0.103;
+80         run;
+
+NOTE: There were 17 observations read from the data set WORK.EAD2.
+      WHERE default_time=1;
+NOTE: The data set WORK.EAD_DEFAULT has 17 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81
+82
+83         /*Check Histogram */
+84         proc univariate data=ead_default;
+85         	var CCF CEQ;
+86         	histogram;
+87         run;
+NOTE: There were 17 observations read from the data set WORK.EAD_DEFAULT.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+88
+89         /* CCF Model */
+90         proc reg data=ead_default;
+91         	model CCF=LTV_time;
+92         run;
+93
+94         /* CEQ Model */
+95         proc reg data=ead_default;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+96         	model CEQ=LTV_time;
+97         run;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,199 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in for bank_data/mortgage.csv: 90 loan-quarters, 30 loans, 3 quarters each */
+4          libname BankData '.';
+NOTE: Libref BANKDATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a630b9e9cec643abbea7205081c9ba90
+5          data BankData.mortgage;
+6          	do i=1 to 90;
+7          		id=int((i-1)/3)+1;
+8          		time=mod(i-1,3)+20;
+9          		orig_time=15+mod(id,5);
+10         		FICO_ORIG_TIME=560+mod(id*37,260);
+11         		LTV_time=50+mod(id*13+time*7,60);
+12         		hpi_time=95+mod(id*3+time,15);
+13         		interest_rate_time=3+mod(id*7+time,50)/10;
+14         		uer_time=4+mod(id*5+time,40)/10;
+15         		REtype_SF_orig_time=(mod(id,3)=0);
+16         		default_time=(mod(id*17+time*5,10)/10 < (LTV_time-50)/130);
+17         		output;
+18         	end;
+19         	drop i;
+20         run;
+
+NOTE: The data set BANKDATA.MORTGAGE has 90 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21         /* Sections 1-2 of the CECL project: FICO segments and the PD logistic models.
+22            The PROC IMPORT of mortgage.csv is replaced by the stand-in data in autoexec.sas. */
+23         /* Sorting and adding two extra variables to the original data as below */
+24         PROC sort DATA=BankData.mortgage;
+25         	by id time;
+26         RUN;
+NOTE: There were 90 observations read from the data set BANKDATA.MORTGAGE.
+NOTE: The data set BANKDATA.MORTGAGE has 90 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+27
+28         /*Two new calculated variables to the original data
+29          - Loan Age (current time - origination time) and
+30          - HPI change to base of 100  */
+31
+32         data mortgage_mod;
+33         	set bankdata.mortgage;
+34         	loan_age = time-orig_time;
+35         	hpi_change =hpi_time-100;
+36         run;
+
+NOTE: There were 90 observations read from the data set BANKDATA.MORTGAGE.
+NOTE: The data set WORK.MORTGAGE_MOD has 90 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         /*-----------------------Section 1-------------------------------------
+39         Clustering of Mortgage loans based upon FICO score */
+40
+41         data mortgage_superprime mortgage_prime  mortgage_subprime;
+42         	set work.mortgage_mod;
+43         	if FICO_ORIG_TIME >= 740 then output mortgage_superprime;
+44         	else if FICO_ORIG_TIME >= 640 then output mortgage_prime;
+45         	else output mortgage_subprime;
+46         run;
+
+NOTE: There were 90 observations read from the data set WORK.MORTGAGE_MOD.
+NOTE: The data set WORK.MORTGAGE_SUPERPRIME has 36 observations and 12 variables.
+NOTE: The data set WORK.MORTGAGE_PRIME has 24 observations and 12 variables.
+NOTE: The data set WORK.MORTGAGE_SUBPRIME has 30 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+47
+48         /*-----------------------Section 2---------------------------------
+49         PD Model*/
+50         /*---------------- Section 2.1------------------*/
+51         /* SuperPrime
+52         Input variables considered are
+53         1. LTV_Time
+54         2. Loan_Age (this is transformed paramter = current time - origin
+55         3. hpi_change (this has changed to level 100
+56         */
+57
+58         /* Champion Model - Logistic model, both have same AIC but variables
+59         had acceptable p-value*/
+60         proc logistic data = work.mortgage_superprime descending;
+61         	model default_time = LTV_time loan_age hpi_change /link=logit;
+62         	output out = logis predprob=(individual);
+63         run;
+NOTE: PROC LOGISTIC is modeling the probability that default_time=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: The data set WORK.LOGIS has 36 observations and 16 variables.
+NOTE: There were 36 observations read from the data set WORK.MORTGAGE_SUPERPRIME.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64
+65         /* Challenger model - Logistic model with addition REtype_SF_orig_time
+66         Here Single Family Original time coffecint has high value*/
+67         proc logistic data = work.mortgage_superprime descending;
+68         	model default_time = LTV_time loan_age REtype_SF_orig_time hpi_change /link=logit;
+69         run;
+NOTE: PROC LOGISTIC is modeling the probability that default_time=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 36 observations read from the data set WORK.MORTGAGE_SUPERPRIME.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70
+71         /*---------------- Section 2.2------------------*/
+72         /* Prime
+73         Input variables considered are
+74         1. LTV_Time
+75         2. interest_rate_time
+76         3. loan_age
+77         3. uer_time (Unemployement has been added to the analysis)
+78         */
+79
+80         /* Champion Model - Logistic model, both have same AIC but variables
+81         had acceptable p-value*/
+82         proc logistic data = work.mortgage_prime descending;
+83         	model default_time = LTV_time interest_rate_time loan_age uer_time /link=logit;
+84         	output out = logis predprob=(individual);
+85         run;
+NOTE: PROC LOGISTIC is modeling the probability that default_time=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: The data set WORK.LOGIS has 24 observations and 16 variables.
+NOTE: There were 24 observations read from the data set WORK.MORTGAGE_PRIME.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+86
+87         /* Challenger model - Logistic model with addition REtype_SF_orig_time
+88         Here Single Family Original time coffecint has high value*/
+89         proc logistic data = work.mortgage_prime descending;
+90         	model default_time = LTV_time interest_rate_time REtype_SF_orig_time uer_time /link=logit;
+91         run;
+NOTE: PROC LOGISTIC is modeling the probability that default_time=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 24 observations read from the data set WORK.MORTGAGE_PRIME.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92         /*---------------- Section 2.3------------------
+93         SubPrime
+94         Input variables considered are
+95         1. LTV_Time
+96         2. interest_rate_time
+97         3. uer_time (Unemployement has been added to the analysis)
+98         */
+99
+100        /* Champion Model - Logistic model, both have same AIC but variables
+101        had acceptable p-value*/
+102        proc logistic data = work.mortgage_subprime descending;
+103        	model default_time = LTV_time interest_rate_time uer_time /link=logit;
+104        	output out = logis predprob=(individual);
+105        run;
+NOTE: PROC LOGISTIC is modeling the probability that default_time=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: The data set WORK.LOGIS has 30 observations and 16 variables.
+NOTE: There were 30 observations read from the data set WORK.MORTGAGE_SUBPRIME.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106
+107        /* Challenger model - Logistic model with addition REtype_SF_orig_time
+108        Here Single Family Original time coffecint has high value*/
+109        proc logistic data = work.mortgage_subprime descending;
+110        	model default_time = LTV_time interest_rate_time REtype_SF_orig_time uer_time/link=logit;
+111        run;
+NOTE: PROC LOGISTIC is modeling the probability that default_time=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 30 observations read from the data set WORK.MORTGAGE_SUBPRIME.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112

@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-31T07:18:36.483515Z",
+  "_captured_run_id": "r_0940c29ab6f54aaa9c2b24d0010b24ee",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set BANKDATA.LGD has 60 observations and 5 variables.",
+    "NOTE: The data set WORK.MYLGD has 60 observations and 7 variables.",
+    "NOTE: The data set BANKDATA.LGD has 60 observations and 6 variables.",
+    "NOTE: PROCEDURE REG used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

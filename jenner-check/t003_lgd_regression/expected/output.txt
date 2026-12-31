@@ -1,0 +1,32 @@
+                                                   The Jenner System             07:18 Thursday, December 31, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: y_logistic                                             
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   3   0.82222   0.27407      0.18    0.9106
+                           Error                  56  86.01459   1.53597                    
+                           Corrected Total        59  86.83680                              
+
+                               Root MSE             1.23934    R-Square            0.0095
+                               Dependent Mean      -0.17922    Adj R-Sq           -0.0436
+                               Coeff Var         -691.52743
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1   -0.24612   0.66445     -0.37    0.7125
+                              event             1   -0.07627   0.14313     -0.53    0.5962
+                              purpose1          1    0.14978   0.33946      0.44    0.6607
+                              LTV               1    0.00176   0.00799      0.22    0.8262
+

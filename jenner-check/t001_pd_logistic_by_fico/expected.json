@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-31T07:18:36.481489Z",
+  "_captured_run_id": "r_a630b9e9cec643abbea7205081c9ba90",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set BANKDATA.MORTGAGE has 90 observations and 10 variables.",
+    "NOTE: The data set BANKDATA.MORTGAGE has 90 observations and 10 variables.",
+    "NOTE: PROCEDURE SORT used (Total process time):",
+    "NOTE: The data set WORK.MORTGAGE_MOD has 90 observations and 12 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

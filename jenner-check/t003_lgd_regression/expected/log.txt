@@ -1,0 +1,57 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* stand-in for bank_data/lgd.csv: 60 defaulted loans */
+4          libname bankdata '.';
+NOTE: Libref BANKDATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_0940c29ab6f54aaa9c2b24d0010b24ee
+5          data bankdata.lgd;
+6          	do i=1 to 60;
+7          		lgd_time=0.05+mod(i*37,85)/100;
+8          		event=mod(i,4);
+9          		purpose1=(mod(i,3)=0);
+10         		LTV=40+mod(i*11,70);
+11         		y_logistic=log(lgd_time/(1-lgd_time));
+12         		output;
+13         	end;
+14         	drop i;
+15         run;
+
+NOTE: The data set BANKDATA.LGD has 60 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16         /* Section 3 of the CECL project: LGD transforms and the linear regression on the logit of LGD.
+17            bankdata.lgd comes from the stand-in data in autoexec.sas (the PROC IMPORT of lgd.csv is replaced). */
+18
+19         data mylgd ;
+20         	set bankdata.lgd;
+21         	y_logistic=log(lgd_time/(1-lgd_time));
+22         	y_probit=probit(lgd_time);
+23         	lnrr=log(1-lgd_time);
+24         run;
+
+NOTE: There were 60 observations read from the data set BANKDATA.LGD.
+NOTE: The data set WORK.MYLGD has 60 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25
+26         /*LGD: Linear Regression with various combinations of the model, this appears
+27         to be most optimal*/
+28         proc reg data=bankdata.lgd;
+29         	model y_logistic = event purpose1 LTV;
+30         	output out = bankdata.lgd
+31                    p = predicted_value;
+32         run;
+NOTE: The data set BANKDATA.LGD has 60 observations and 6 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

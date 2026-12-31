@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_ead_ccf_ceq",
+  "source_file": "Rohit_Khurana_CECL Project_Final.sas",
+  "source_blob_sha": "9e2b4caa994dfd3ab4f6cd0fcb20bf0f434f326e",
+  "source_commit": "e2329ffa82c93ec66773576901d1d727548d29e0",
+  "notes": "EAD data prep, CCF/CEQ, PROC MEANS/UNIVARIATE and two PROC REG; 10 mock loans x 9 quarters standing in for work.mortgage_mod"
+}
