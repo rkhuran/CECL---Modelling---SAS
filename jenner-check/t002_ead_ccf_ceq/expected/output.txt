@@ -1,0 +1,197 @@
+                                                   The Jenner System             07:18 Thursday, December 31, 2026     1
+
+                                                  The MEANS Procedure
+
+                                        Variable        1st Pctl       99th Pctl
+                                        ----------------------------------------
+                                        CCF           -8.0844112       0.9300521
+                                        CEQ           -0.1472870       0.2049958
+                                        ----------------------------------------
+
+                                                   The Jenner System             07:18 Thursday, December 31, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  CCF
+
+                                                        Moments
+
+                            N                          17    Sum Weights                 17
+                            Mean               -0.6080593    Sum Observations    -10.337009
+                            Std Deviation      1.38162503    Variance            1.90888773
+                            Skewness           -0.8700945    Kurtosis            0.63252981
+                            Uncorrected SS     36.8277183    Corrected SS        30.5422037
+                            Coeff Variation    -227.21878    Std Error Mean      0.33509329
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     -0.60806     Std Deviation            1.38163
+                                 Median   -0.84681     Variance                 1.90889
+                                 Mode       .          Range                    4.88743
+                                                       Interquartile Range      2.09719
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t   -1.8146    Pr > |t|    0.0884
+                                    Sign           M      -1.5    Pr >= |M|   0.6291
+                                    Signed Rank    S     -39.5    Pr >= |S|   0.0638
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level           Quantile
+
+                                                100% Max        0.887428
+                                                99%             0.887428
+                                                95%             0.887428
+                                                90%             0.749914
+                                                75% Q3          0.691403
+                                                50% Median     -0.846814
+                                                25% Q1         -1.405784
+                                                10%            -2.586017
+                                                5%             -4.000000
+                                                1%             -4.000000
+                                                0% Min         -4.000000
+
+
+                                                  Extreme Observations
+ 
+                                      ------Lowest-----        ------Highest-----
+ 
+                                         Value      Obs            Value      Obs
+
+                                      -4.00000        8         0.691403       13
+                                      -2.58602       17         0.729561        4
+                                      -1.49604        3         0.733545        2
+                                      -1.48204       10         0.749914       11
+                                      -1.40578        1         0.887428        9
+
+
+                                                   The Jenner System             07:18 Thursday, December 31, 2026     3
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  CEQ
+
+                                                        Moments
+
+                            N                          17    Sum Weights                 17
+                            Mean               -0.0220719    Sum Observations    -0.3752231
+                            Std Deviation      0.10816018    Variance            0.01169862
+                            Skewness           0.37591158    Kurtosis            -2.0947542
+                            Uncorrected SS     0.19545989    Corrected SS        0.18717799
+                            Coeff Variation    -490.03467    Std Error Mean       0.0262327
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     -0.02207     Std Deviation            0.10816
+                                 Median   -0.09905     Variance                 0.01170
+                                 Mode      0.10300     Range                    0.22838
+                                                       Interquartile Range      0.21273
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  -0.84139    Pr > |t|    0.4125
+                                    Sign           M      -1.5    Pr >= |M|   0.6291
+                                    Signed Rank    S     -27.5    Pr >= |S|   0.2032
+
+
+                                                Quantiles (Definition 5)
+ 
+                                               Level            Quantile
+
+                                               100% Max        0.1030000
+                                               99%             0.1030000
+                                               95%             0.1030000
+                                               90%             0.1030000
+                                               75% Q3          0.1030000
+                                               50% Median     -0.0990462
+                                               25% Q1         -0.1097333
+                                               10%            -0.1228552
+                                               5%             -0.1253818
+                                               1%             -0.1253818
+                                               0% Min         -0.1253818
+
+
+                                                  Extreme Observations
+ 
+                                       ------Lowest------        ----Highest----
+ 
+                                           Value      Obs         Value      Obs
+
+                                       -0.125382        3         0.103        6
+                                       -0.122855       16         0.103        9
+                                       -0.118681       12         0.103       11
+                                       -0.113840        8         0.103       13
+                                       -0.109733       17         0.103       15
+
+                                                   The Jenner System             07:18 Thursday, December 31, 2026     4
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: CCF                                                 
+
+                                         Number of Observations Read        17
+                                         Number of Observations Used        17
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   1.64459   1.64459      0.85    0.3701
+                           Error                  15  28.89762   1.92651                    
+                           Corrected Total        16  30.54220                              
+
+                               Root MSE             1.38799    R-Square            0.0538
+                               Dependent Mean      -0.60806    Adj R-Sq           -0.0092
+                               Coeff Var         -228.26505
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1    0.70518   1.46067      0.48    0.6362
+                              LTV_time          1   -0.01698   0.01837     -0.92    0.3701
+
+                                                   The Jenner System             07:18 Thursday, December 31, 2026     5
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: CEQ                                                 
+
+                                         Number of Observations Read        17
+                                         Number of Observations Used        17
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   0.00557   0.00557      0.46    0.5081
+                           Error                  15   0.18161   0.01211                    
+                           Corrected Total        16   0.18718                              
+
+                               Root MSE             0.11003    R-Square            0.0297
+                               Dependent Mean      -0.02207    Adj R-Sq           -0.0349
+                               Coeff Var         -498.52404
+
+                                                  Parameter Estimates                      
+
+                                                    Parameter  Standard                    
+                             Variable         DF     Estimate     Error   t Value  Pr > |t|
+                             ---------  --------  -----------  --------  --------  --------
+                             Intercept         1      0.05433   0.11580      0.47    0.6457
+                             LTV_time          1  -0.00098766   0.00146     -0.68    0.5081
+

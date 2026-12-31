@@ -1,0 +1,494 @@
+                                                   The Jenner System             07:18 Thursday, December 31, 2026     1
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information                 
+
+                                  Data Set                   WORK.MORTGAGE_SUPERPRIME
+                                  Response Variable          default_time            
+                                  Number of Response Levels  2                       
+                                  Model                      binary logit            
+                                  Optimization Technique     Fisher's scoring        
+
+
+                                           Number of Observations Read     36
+                                           Number of Observations Used     36
+
+
+                                                    Response Profile        
+
+                                            Ordered                    Total
+                                              Value  default_time  Frequency
+
+                                                  1             1         11
+                                                  2             0         25
+
+                                         Probability modeled is default_time=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC           46.316      37.935
+                                            SC            47.899      44.269
+                                            -2 Log L      44.316      29.935
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     14.3812      3      0.0024
+                                    Score                11.4579      3      0.0095
+                                    Wald                  6.2457      3      0.1003
+
+
+                                       Analysis of Maximum Likelihood Estimates           
+
+                                                          Standard        Wald            
+                             Parameter      DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                             ----------  -----  --------  --------  ----------  ----------
+                             Intercept       1  -10.8978    4.3296      6.3354      0.0118
+                             LTV_time        1    0.1087    0.0472      5.2889      0.0215
+                             loan_age        1    0.2646    0.3106      0.7260      0.3942
+                             hpi_change      1   -0.2006    0.1595      1.5816      0.2085
+
+
+                                                 Odds Ratio Estimates          
+
+                                                       Point      95% Wald
+                                        Effect      Estimate  Confidence Limits
+                                        ----------  --------  --------  -------
+                                        LTV_time       1.115     1.016    1.223
+                                        loan_age       1.303     0.709    2.395
+                                        hpi_change     0.818     0.599    1.119
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   84.0  Somers' D  0.680
+                             Percent Discordant   16.0  Gamma      0.680
+                             Percent Tied          0.0  Tau-a      0.297
+                             Pairs                 275  c          0.840
+
+                                                   The Jenner System             07:18 Thursday, December 31, 2026     2
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information                 
+
+                                  Data Set                   WORK.MORTGAGE_SUPERPRIME
+                                  Response Variable          default_time            
+                                  Number of Response Levels  2                       
+                                  Model                      binary logit            
+                                  Optimization Technique     Fisher's scoring        
+
+
+                                           Number of Observations Read     36
+                                           Number of Observations Used     36
+
+
+                                                    Response Profile        
+
+                                            Ordered                    Total
+                                              Value  default_time  Frequency
+
+                                                  1             1         11
+                                                  2             0         25
+
+                                         Probability modeled is default_time=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC           46.316      39.879
+                                            SC            47.899      47.797
+                                            -2 Log L      44.316      29.879
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio     14.4369      4      0.0060
+                                    Score                11.4629      4      0.0218
+                                    Wald                  6.2733      4      0.1796
+
+
+                                        Analysis of Maximum Likelihood Estimates               
+
+                                                               Standard        Wald            
+                         Parameter               DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                         -------------------  -----  --------  --------  ----------  ----------
+                         Intercept                1  -11.0244    4.3783      6.3400      0.0118
+                         LTV_time                 1    0.1093    0.0474      5.3119      0.0212
+                         loan_age                 1    0.2693    0.3123      0.7434      0.3886
+                         REtype_SF_orig_time      1    0.2902    1.2325      0.0554      0.8138
+                         hpi_change               1   -0.2207    0.1822      1.4670      0.2258
+
+
+                                                  Odds Ratio Estimates              
+
+                                                            Point      95% Wald
+                                    Effect               Estimate  Confidence Limits
+                                    -------------------  --------  -------  --------
+                                    LTV_time                1.115    1.016     1.224
+                                    loan_age                1.309    0.710     2.414
+                                    REtype_SF_orig_time     1.337    0.119    14.966
+                                    hpi_change              0.802    0.561     1.146
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   84.4  Somers' D  0.687
+                             Percent Discordant   15.6  Gamma      0.687
+                             Percent Tied          0.0  Tau-a      0.300
+                             Pairs                 275  c          0.844
+
+                                                   The Jenner System             07:18 Thursday, December 31, 2026     3
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information               
+
+                                     Data Set                   WORK.MORTGAGE_PRIME
+                                     Response Variable          default_time       
+                                     Number of Response Levels  2                  
+                                     Model                      binary logit       
+                                     Optimization Technique     Fisher's scoring   
+
+
+                                           Number of Observations Read     24
+                                           Number of Observations Used     24
+
+
+                                                    Response Profile        
+
+                                            Ordered                    Total
+                                              Value  default_time  Frequency
+
+                                                  1             1          6
+                                                  2             0         18
+
+                                         Probability modeled is default_time=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC           28.992      31.264
+                                            SC            30.170      37.154
+                                            -2 Log L      26.992      21.264
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio      5.7283      4      0.2204
+                                    Score                 4.3688      4      0.3584
+                                    Wald                  3.6155      4      0.4605
+
+
+                                       Analysis of Maximum Likelihood Estimates               
+
+                                                              Standard        Wald            
+                         Parameter              DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                         ------------------  -----  --------  --------  ----------  ----------
+                         Intercept               1  -11.0008    7.3269      2.2543      0.1332
+                         LTV_time                1    0.0475    0.0369      1.6644      0.1970
+                         interest_rate_time      1   -0.6198    1.2291      0.2543      0.6141
+                         loan_age                1    0.0681    0.3631      0.0351      0.8513
+                         uer_time                1    1.4572    1.2028      1.4677      0.2257
+
+
+                                                 Odds Ratio Estimates              
+
+                                                           Point      95% Wald
+                                    Effect              Estimate  Confidence Limits
+                                    ------------------  --------  -------  --------
+                                    LTV_time               1.049    0.976     1.127
+                                    interest_rate_time     0.538    0.048     5.984
+                                    loan_age               1.070    0.525     2.181
+                                    uer_time               4.294    0.406    45.357
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   82.4  Somers' D  0.648
+                             Percent Discordant   17.6  Gamma      0.648
+                             Percent Tied          0.0  Tau-a      0.254
+                             Pairs                 108  c          0.824
+
+                                                   The Jenner System             07:18 Thursday, December 31, 2026     4
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information               
+
+                                     Data Set                   WORK.MORTGAGE_PRIME
+                                     Response Variable          default_time       
+                                     Number of Response Levels  2                  
+                                     Model                      binary logit       
+                                     Optimization Technique     Fisher's scoring   
+
+
+                                           Number of Observations Read     24
+                                           Number of Observations Used     24
+
+
+                                                    Response Profile        
+
+                                            Ordered                    Total
+                                              Value  default_time  Frequency
+
+                                                  1             1          6
+                                                  2             0         18
+
+                                         Probability modeled is default_time=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC           28.992      31.294
+                                            SC            30.170      37.185
+                                            -2 Log L      26.992      21.294
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio      5.6978      4      0.2229
+                                    Score                 4.4812      4      0.3448
+                                    Wald                  3.6226      4      0.4595
+
+
+                                        Analysis of Maximum Likelihood Estimates               
+
+                                                               Standard        Wald            
+                         Parameter               DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                         -------------------  -----  --------  --------  ----------  ----------
+                         Intercept                1  -11.0728    7.4370      2.2168      0.1365
+                         LTV_time                 1    0.0490    0.0374      1.7217      0.1895
+                         interest_rate_time       1   -0.5884    1.2264      0.2302      0.6314
+                         REtype_SF_orig_time      1   -0.0828    1.2149      0.0046      0.9457
+                         uer_time                 1    1.4643    1.1974      1.4953      0.2214
+
+
+                                                  Odds Ratio Estimates              
+
+                                                            Point      95% Wald
+                                    Effect               Estimate  Confidence Limits
+                                    -------------------  --------  -------  --------
+                                    LTV_time                1.050    0.976     1.130
+                                    interest_rate_time      0.555    0.050     6.143
+                                    REtype_SF_orig_time     0.921    0.085     9.958
+                                    uer_time                4.324    0.414    45.202
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   81.5  Somers' D  0.630
+                             Percent Discordant   18.5  Gamma      0.630
+                             Percent Tied          0.0  Tau-a      0.246
+                             Pairs                 108  c          0.815
+
+                                                   The Jenner System             07:18 Thursday, December 31, 2026     5
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information                
+
+                                   Data Set                   WORK.MORTGAGE_SUBPRIME
+                                   Response Variable          default_time          
+                                   Number of Response Levels  2                     
+                                   Model                      binary logit          
+                                   Optimization Technique     Fisher's scoring      
+
+
+                                           Number of Observations Read     30
+                                           Number of Observations Used     30
+
+
+                                                    Response Profile        
+
+                                            Ordered                    Total
+                                              Value  default_time  Frequency
+
+                                                  1             1          8
+                                                  2             0         22
+
+                                         Probability modeled is default_time=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC           36.795      38.109
+                                            SC            38.196      43.714
+                                            -2 Log L      34.795      30.109
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio      4.6854      3      0.1963
+                                    Score                 4.4711      3      0.2149
+                                    Wald                  3.8275      3      0.2807
+
+
+                                       Analysis of Maximum Likelihood Estimates               
+
+                                                              Standard        Wald            
+                         Parameter              DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                         ------------------  -----  --------  --------  ----------  ----------
+                         Intercept               1   -7.0963    7.6819      0.8534      0.3556
+                         LTV_time                1    0.0218    0.0262      0.6949      0.4045
+                         interest_rate_time      1    2.2044    1.6675      1.7478      0.1862
+                         uer_time                1   -1.5366    0.8779      3.0634      0.0801
+
+
+                                                 Odds Ratio Estimates              
+
+                                                           Point      95% Wald
+                                    Effect              Estimate  Confidence Limits
+                                    ------------------  --------  -------  --------
+                                    LTV_time               1.022    0.971     1.076
+                                    interest_rate_time     9.065    0.345   238.074
+                                    uer_time               0.215    0.038     1.202
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   76.7  Somers' D  0.534
+                             Percent Discordant   23.3  Gamma      0.534
+                             Percent Tied          0.0  Tau-a      0.216
+                             Pairs                 176  c          0.767
+
+                                                   The Jenner System             07:18 Thursday, December 31, 2026     6
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information                
+
+                                   Data Set                   WORK.MORTGAGE_SUBPRIME
+                                   Response Variable          default_time          
+                                   Number of Response Levels  2                     
+                                   Model                      binary logit          
+                                   Optimization Technique     Fisher's scoring      
+
+
+                                           Number of Observations Read     30
+                                           Number of Observations Used     30
+
+
+                                                    Response Profile        
+
+                                            Ordered                    Total
+                                              Value  default_time  Frequency
+
+                                                  1             1          8
+                                                  2             0         22
+
+                                         Probability modeled is default_time=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC           36.795      40.108
+                                            SC            38.196      47.114
+                                            -2 Log L      34.795      30.108
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio      4.6867      4      0.3210
+                                    Score                 4.4713      4      0.3460
+                                    Wald                  3.8166      4      0.4314
+
+
+                                        Analysis of Maximum Likelihood Estimates               
+
+                                                               Standard        Wald            
+                         Parameter               DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                         -------------------  -----  --------  --------  ----------  ----------
+                         Intercept                1   -7.0555    7.7686      0.8248      0.3638
+                         LTV_time                 1    0.0218    0.0263      0.6859      0.4076
+                         interest_rate_time       1    2.1925    1.7001      1.6630      0.1972
+                         REtype_SF_orig_time      1    0.0351    0.9765      0.0013      0.9713
+                         uer_time                 1   -1.5323    0.8866      2.9867      0.0840
+
+
+                                                  Odds Ratio Estimates              
+
+                                                            Point      95% Wald
+                                    Effect               Estimate  Confidence Limits
+                                    -------------------  --------  -------  --------
+                                    LTV_time                1.022    0.971     1.076
+                                    interest_rate_time      8.957    0.320   250.797
+                                    REtype_SF_orig_time     1.036    0.153     7.021
+                                    uer_time                0.216    0.038     1.228
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   76.7  Somers' D  0.534
+                             Percent Discordant   23.3  Gamma      0.534
+                             Percent Tied          0.0  Tau-a      0.216
+                             Pairs                 176  c          0.767
+
